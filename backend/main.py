@@ -106,7 +106,7 @@ def get_analysis_data(
             clean["local_time"].dt.hour * 60 + clean["local_time"].dt.minute
         )
         clean = clean.loc[
-            (minutes >= 19 * 60 + 30) | (minutes < 2 * 60) 
+            (minutes >= 19 * 60 + 30) | (minutes <= 1 * 60) 
         ].copy()
 
     return clean

@@ -1,6 +1,6 @@
 
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "";
 let selectedAttraction = null;
 let selectedStartDate = null;
 let selectedEndDate = null;
@@ -27,7 +27,7 @@ async function getFixedScaleMax(endpoint, baseParams = new URLSearchParams()){
             params.set("exclude_edge_hours", String(excludeHours));
             params.set("remove_outliers", String(removeOutliers));
 
-            const response = await fetch(API_URL + endpoint + "?" + params.toString());
+            const response = await localFetch(API_URL + endpoint + "?" + params.toString());
             
             if (!response.ok){
                 throw new Error("Failed to fetch scale comparison data");
@@ -45,16 +45,17 @@ async function getFixedScaleMax(endpoint, baseParams = new URLSearchParams()){
 
 async function loadDateChart(){
     try{
-        const response = await fetch(`${API_URL}/api/dates?exclude_edge_hours=${excludeDateHours}&remove_outliers=${removeDateOutliers}`);
+        const response = await localFetch(`${API_URL}/api/dates?exclude_edge_hours=${excludeDateHours}&remove_outliers=${removeDateOutliers}`);
+
         if(!response.ok){
             throw new Error("Failed to fetch data");
         }
 
         const data = await response.json();
-        const comparisonResponse = await fetch(
+
+        const comparisonResponse = await localFetch(
             `${API_URL}/api/dates?exclude_edge_hours=${!excludeDateHours}&remove_outliers=${removeDateOutliers}`
         );
-
         if(!comparisonResponse.ok){
             throw new Error("Failed to fetch comparison data");
         }
@@ -314,7 +315,7 @@ async function loadAttractionChart(){
         params.set("remove_outliers", String(removeAttractionOutliers));
         let url = API_URL + "/api/attractions?" + params.toString();
 
-        const response = await fetch(url)
+        const response = await localFetch(url)
 
         if(!response.ok) {
             throw new Error("Failed to fetch attraction data");
@@ -329,7 +330,7 @@ async function loadAttractionChart(){
             String(!excludeAttractionHours)
        );
 
-       const comparisonResponse = await fetch(
+       const comparisonResponse = await localFetch(
             API_URL + "/api/attractions?" + comparisonParams.toString()
        );
 
@@ -525,7 +526,7 @@ async function loadHourChart(attraction = null){
             url += "?" + params.toString();
         }
 
-        const response = await fetch(url);
+        const response = await localFetch(url);
 
         if (!response.ok){
             throw new Error("Failed to fetch hourly data");
@@ -756,7 +757,7 @@ async function loadHeatmap(){
             String(document.getElementById("remove-heatmap-outliers").checked)
         );
 
-        const response = await fetch(
+        const response = await localFetch(
             API_URL + "/api/heatmap?" + params.toString()
         );
 
@@ -795,7 +796,7 @@ async function loadHeatmap(){
         sortParams.set("exclude_edge_hours", String(excludeAttractionHours));
         sortParams.set("remove_outliers", String(removeAttractionOutliers));
         
-        const sortResponse = await fetch(
+        const sortResponse = await localFetch(
             API_URL + "/api/attractions?" + sortParams.toString()
         );
 
