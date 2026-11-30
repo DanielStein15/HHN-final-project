@@ -15,7 +15,7 @@
 <body>
     <header>
         <h1>Halloween Horror Nights Wait Time Dashboard</h1>
-        <p>Explore attraction wait times throughout the 2026 event.</p>
+        <p>Explore attraction wait times throughout the Halloween Horror Nights 2026 event to identify the busiest nights, compare attraction popularity, and discover the best times to experience shorter waits.</p>
     </header>
 
     <main>
@@ -35,7 +35,7 @@
             <div id = "date-chart"></div>
 
 <p>
-    <strong>Finding:</strong>
+    <strong>Overall finding (all dates, unfiltered):</strong>
     Across all eligible nights, October 17 had the highest
     average wait time (62.3 minutes), while August 30
     had the lowest (25.1 minutes).
@@ -57,7 +57,7 @@
             <div id = "attraction-chart"></div>
 
 <p>
-    <strong>Finding:</strong>
+    <strong>Overall finding (all dates, unfitered):</strong>
     Sinners had the highest average wait time
     (81.2 minutes), while Transformers had the
     lowest (9.4 minutes).
@@ -108,14 +108,31 @@
     <div id="heatmap-chart"></div>
 
     <p>
-        <strong>Finding:</strong>
+        <strong>How to interpret:</strong>
         Wait times vary across both attractions and hours.
         Brighter red cells indicate longer average waits.
         Hover over a cell to view its exact value
         and number of observations.
     </p>
+    
 </section>
 
+<section class = "chart-section">
+    
+<h2>Data and Methodology</h2>
+<p>Wait time data was collected from ThrillData using a custom-built scraper, which takes wait times from Halloween Horror Nights every 5 minutes and puts them into a Supabase database, which was exported as CSV files</p>
+<p>Python and pandas were used to move the datasets, convert time to EST, and remove missing or invalid observations, or observations that did not fit the time frame. Each night was required to have at least 500 observations, all 14 attractions, and at least eight distinct hourly groups</p>
+<p>Average wait times were calculated by date, attraction, and hour to identify patterns throughout the event. Outliers were found using the 1.5 * IQR method. Interactive filters allow users to compare results with and without outliers, and with and without the first and last hours of the event</p>
+
+<h2>Limitations and Future work</h2>
+<p>Recorded wait times may not have been reported accurately by Universal. Missing observations and an unequal number of observations may influence the averages</p>
+<p>The analysis is limited to the 2026 event and may not reflect past or future events. Removing outliers may exclude genuine periods of high demand. Removing opening and closing hours creates shorter observation periods as well</p>
+<p>Future work could include collecting data across multiple years and examining the effects of weather, attendance, and day of the week on wait times</p>
+<h2>Data Source and Credits</h2>
+
+<p>Wait time source was Thrill Data, Dataset hosted on Supabase, technologies used were Python, pandas, Supabase, d3.js, JavaScript, HTML, CSS, Github Pages</p>
+
+</section>
     </main>
 
 

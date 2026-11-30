@@ -484,6 +484,14 @@ async function loadAttractionChart(){
                 .attr("fill", "white")
                 .text("Average Wait Time (minutes)");
 
+            svg.append("text")
+                .attr("transform", "rotate(-90)")
+                .attr("x", -(margin.top + height - margin.bottom) / 2)
+                .attr("y", 20)
+                .attr("text-anchor", "middle")
+                .attr("fill", "white")
+                .attr("Attraction");
+
             svg.selectAll(".tick text")
                 .attr("fill", "white")
                 .style("font-size", "13px");
@@ -922,6 +930,24 @@ svg.selectAll(".tick text")
 
 svg.selectAll(".domain")
     .remove();
+
+
+            svg.append("text")
+                .attr("x", (margin.left + width - margin.right) / 2)
+                .attr("y", height - margin.bottom + 27)
+                .attr("text-anchor", "middle")
+                .attr("fill", "white")
+                .text("Time of Day");
+
+            svg.append("text")
+                .attr("transform", "rotate(-90)")
+                .attr("x", -(margin.top + height - margin.bottom) / 2)
+                .attr("y", 20)
+                .attr("text-anchor", "middle")
+                .attr("fill", "white")
+                .attr("Attraction");
+
+
 
 const gradient = svg.append("defs")
     .append("linearGradient")
