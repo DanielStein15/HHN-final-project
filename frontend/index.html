@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+
+    <title>Halloween Horror Nights Dashboard</title>
+
+    <script src = "https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+
+    <link rel="stylesheet" href = "style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Halloween Horror Nights Wait Time Dashboard</h1>
+        <p>Explore attraction wait times throughout the 2026 event.</p>
+    </header>
+
+    <main>
+        
+        <section class = "chart-container">
+            <h2>Average Wait Time by Date</h2>
+            <p>Select a date range to explore wait times</p>
+
+            <label>
+                <input type="checkbox" id="exclude-date-hours">
+                Exclude the first and last hour of the event
+            </label>
+            <label>
+                <input type="checkbox" id="remove-date-outliers">
+                Remove statistical outliers
+            </label>
+            <div id = "date-chart"></div>
+
+<p>
+    <strong>Finding:</strong>
+    Across all eligible nights, October 17 had the highest
+    average wait time (62.3 minutes), while August 30
+    had the lowest (25.1 minutes).
+</p>
+
+        </section>
+
+        <section class = "chart-container">
+            <h2>Average Wait Time by Attraction</h2>
+            <p>Select an attraction to explore its hourly trends</p>
+            <label>
+                <input type="checkbox" id="exclude-attraction-hours">
+                Exclude the first and last hour of the event
+            </label>
+            <label>
+                <input type="checkbox" id="remove-attraction-outliers">
+                Remove statistical outliers
+            </label>            
+            <div id = "attraction-chart"></div>
+
+<p>
+    <strong>Finding:</strong>
+    Sinners had the highest average wait time
+    (81.2 minutes), while Transformers had the
+    lowest (9.4 minutes).
+</p>
+
+        </section>
+
+        <section class = "chart-container">
+            <h2>Average Wait Time by Hour</h2>
+            <p>See how wait times change throughout the night</p>
+
+            <label>
+                <input type="checkbox" id="exclude-hourly-hours">
+                Exclude the first and last hour of the event
+            </label>
+            <label>
+                <input type="checkbox" id="remove-hourly-outliers">
+                Remove statistical outliers
+            </label>
+            <div id="hour-chart"></div>
+
+<p>
+    <strong>Finding:</strong>
+    Average waits peaked around 9 PM (53.6 minutes)
+    and declined to 26.5 minutes by 1 AM.
+</p>
+
+        </section>
+
+<section class="chart-container">
+    <h2>Average Wait Time Heatmap</h2>
+
+    <p>
+        Compare wait times across all attractions
+        and hours of the night.
+    </p>
+
+    <label>
+        <input type="checkbox" id="exclude-heatmap-hours">
+        Exclude the first and last hour of the event
+    </label>
+
+    <label>
+        <input type="checkbox" id="remove-heatmap-outliers">
+        Remove statistical outliers
+    </label>
+
+    <div id="heatmap-chart"></div>
+
+    <p>
+        <strong>Finding:</strong>
+        Wait times vary across both attractions and hours.
+        Brighter red cells indicate longer average waits.
+        Hover over a cell to view its exact value
+        and number of observations.
+    </p>
+</section>
+
+    </main>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+
+
+
+
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
