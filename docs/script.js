@@ -490,7 +490,7 @@ async function loadAttractionChart(){
                 .attr("y", 20)
                 .attr("text-anchor", "middle")
                 .attr("fill", "white")
-                .attr("Attraction");
+                .text("Attraction");
 
             svg.selectAll(".tick text")
                 .attr("fill", "white")
@@ -945,7 +945,7 @@ svg.selectAll(".domain")
                 .attr("y", 20)
                 .attr("text-anchor", "middle")
                 .attr("fill", "white")
-                .attr("Attraction");
+                .text("Attraction");
 
 
 
